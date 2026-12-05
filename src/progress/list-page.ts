@@ -1,5 +1,6 @@
 import type { Importance } from '../lists/schema.ts';
 import { showTitlesKey, storageKey } from './constants.ts';
+import { loadListFilters, saveListFilters } from './filter-prefs.ts';
 import { isVisible, nextRow } from './list-logic.ts';
 import type { Filters, ImportanceFilter, Row } from './list-types.ts';
 import {
@@ -25,14 +26,16 @@ export function startListPage(): void {
     importance: (item.dataset['importance'] ?? 'essential') as Importance,
     crossover: item.hasAttribute('data-in-crossover'),
   }));
+  const slug = root.dataset['list'] ?? '';
   const storage = browserStorage();
   let progress = storage ? loadProgress(storage) : emptyProgress();
-  const hiddenSeries = new Set<string>();
+  const saved = storage ? loadListFilters(storage, slug) : null;
+  const hiddenSeries = new Set<string>(saved?.hiddenSeries);
   const filters: Filters = {
-    importance: 'all',
+    importance: saved?.importance ?? 'all',
     hiddenSeries,
-    hideWatched: false,
-    crossoversOnly: false,
+    hideWatched: saved?.hideWatched ?? false,
+    crossoversOnly: saved?.crossoversOnly ?? false,
   };
   const isWatched = (id: string) => progress.watched[id] === true;
   let showTitles = false;
@@ -164,20 +167,13 @@ export function startListPage(): void {
       const shown = hiddenSeries.has(key);
       if (shown) hiddenSeries.delete(key);
       else hiddenSeries.add(key);
-      // The same filter shows as chips on phones and in the aside on desktop.
-      for (const button of root.querySelectorAll(`[data-series-filter="${key}"]`)) {
-        button.setAttribute('aria-pressed', String(shown));
-      }
-      render();
+      filtersChanged();
       return;
     }
     const importance = target.closest<HTMLElement>('[data-importance-filter]');
     if (importance) {
       filters.importance = (importance.dataset['importanceFilter'] ?? 'all') as ImportanceFilter;
-      for (const button of root.querySelectorAll('[data-importance-filter]')) {
-        button.setAttribute('aria-pressed', String(button === importance));
-      }
-      render();
+      filtersChanged();
       return;
     }
     const toggleSwitch = target.closest<HTMLElement>('[data-switch]');
@@ -190,14 +186,41 @@ export function startListPage(): void {
     }
     if (toggleSwitch && (key === 'hideWatched' || key === 'crossoversOnly')) {
       filters[key] = !filters[key];
-      toggleSwitch.setAttribute('aria-pressed', String(filters[key]));
-      render();
-      // Crossovers sit in many sections: open those left so the blocks show at once.
-      if (key === 'crossoversOnly' && filters.crossoversOnly) {
-        for (const section of sections()) if (!section.hidden) section.open = true;
-      }
+      filtersChanged();
+      if (key === 'crossoversOnly') openCrossoverSections();
     }
   });
+
+  /** Applies a filter change to the controls and the rows, and remembers it for this list. */
+  function filtersChanged(): void {
+    syncFilterControls();
+    render();
+    if (storage) saveListFilters(storage, slug, filters);
+  }
+
+  /** Sets every filter control's pressed state from the filters. */
+  function syncFilterControls(): void {
+    // The same series filter shows as chips on phones and in the aside on desktop.
+    for (const button of root?.querySelectorAll<HTMLElement>('[data-series-filter]') ?? []) {
+      const shown = !hiddenSeries.has(button.dataset['seriesFilter'] ?? '');
+      button.setAttribute('aria-pressed', String(shown));
+    }
+    for (const button of root?.querySelectorAll<HTMLElement>('[data-importance-filter]') ?? []) {
+      const pressed = button.dataset['importanceFilter'] === filters.importance;
+      button.setAttribute('aria-pressed', String(pressed));
+    }
+    for (const key of ['hideWatched', 'crossoversOnly'] as const) {
+      root
+        ?.querySelector(`[data-switch="${key}"]`)
+        ?.setAttribute('aria-pressed', String(filters[key]));
+    }
+  }
+
+  /** Crossovers sit in many sections: open those left so the blocks show at once. */
+  function openCrossoverSections(): void {
+    if (!filters.crossoversOnly) return;
+    for (const section of sections()) if (!section.hidden) section.open = true;
+  }
 
   // Another tab ticked something: follow it.
   window.addEventListener('storage', (event) => {
@@ -211,8 +234,10 @@ export function startListPage(): void {
   const aside = root.querySelector<HTMLElement>('[data-aside]');
   if (aside) aside.hidden = false;
   setShowTitles(storage !== null && readShowTitles(storage));
+  syncFilterControls();
   render();
   openSectionOf(nextRow(rows, isWatched));
+  openCrossoverSections();
 
   /** Shows or hides every episode title; titles can spoil, so they start hidden. */
   function setShowTitles(show: boolean): void {
