@@ -20,3 +20,11 @@ export interface Filters {
   hideWatched: boolean;
   crossoversOnly: boolean;
 }
+
+/** The filters of one list as kept in storage, so they survive a reload. */
+export interface SavedFilters {
+  importance: ImportanceFilter;
+  hiddenSeries: string[];
+  hideWatched: boolean;
+  crossoversOnly: boolean;
+}
