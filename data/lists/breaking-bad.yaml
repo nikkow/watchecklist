@@ -1,0 +1,185 @@
+title: Breaking Bad
+description:
+  en: Breaking Bad, its epilogue El Camino, then the Better Call Saul prequel, in the order the saga is best discovered.
+  fr: "Breaking Bad, son épilogue El Camino, puis la préquelle Better Call Saul, dans l'ordre où la saga se découvre le mieux."
+authors: [nikkow]
+cover:
+  backdrop: tv:1396
+
+sections:
+  - title:
+      en: Breaking Bad, season 1
+      fr: Breaking Bad, saison 1
+    items:
+      - tv:1396:s01e01
+      - tv:1396:s01e02
+      - tv:1396:s01e03
+      - tv:1396:s01e04
+      - tv:1396:s01e05
+      - tv:1396:s01e06
+      - tv:1396:s01e07
+  - title:
+      en: Breaking Bad, season 2
+      fr: Breaking Bad, saison 2
+    items:
+      - tv:1396:s02e01
+      - tv:1396:s02e02
+      - tv:1396:s02e03
+      - tv:1396:s02e04
+      - tv:1396:s02e05
+      - tv:1396:s02e06
+      - tv:1396:s02e07
+      - tv:1396:s02e08
+      - tv:1396:s02e09
+      - tv:1396:s02e10
+      - tv:1396:s02e11
+      - tv:1396:s02e12
+      - tv:1396:s02e13
+  - title:
+      en: Breaking Bad, season 3
+      fr: Breaking Bad, saison 3
+    items:
+      - tv:1396:s03e01
+      - tv:1396:s03e02
+      - tv:1396:s03e03
+      - tv:1396:s03e04
+      - tv:1396:s03e05
+      - tv:1396:s03e06
+      - tv:1396:s03e07
+      - tv:1396:s03e08
+      - tv:1396:s03e09
+      - tv:1396:s03e10
+      - tv:1396:s03e11
+      - tv:1396:s03e12
+      - tv:1396:s03e13
+  - title:
+      en: Breaking Bad, season 4
+      fr: Breaking Bad, saison 4
+    items:
+      - tv:1396:s04e01
+      - tv:1396:s04e02
+      - tv:1396:s04e03
+      - tv:1396:s04e04
+      - tv:1396:s04e05
+      - tv:1396:s04e06
+      - tv:1396:s04e07
+      - tv:1396:s04e08
+      - tv:1396:s04e09
+      - tv:1396:s04e10
+      - tv:1396:s04e11
+      - tv:1396:s04e12
+      - tv:1396:s04e13
+  - title:
+      en: Breaking Bad, season 5
+      fr: Breaking Bad, saison 5
+    items:
+      - tv:1396:s05e01
+      - tv:1396:s05e02
+      - tv:1396:s05e03
+      - tv:1396:s05e04
+      - tv:1396:s05e05
+      - tv:1396:s05e06
+      - tv:1396:s05e07
+      - tv:1396:s05e08
+      - tv:1396:s05e09
+      - tv:1396:s05e10
+      - tv:1396:s05e11
+      - tv:1396:s05e12
+      - tv:1396:s05e13
+      - tv:1396:s05e14
+      - tv:1396:s05e15
+      - tv:1396:s05e16
+  - title: El Camino
+    items:
+      - id: movie:559969
+        importance: recommended
+        note:
+          en: 'Film set right after the series finale.'
+          fr: 'Film qui suit directement le final de la série.'
+  - title:
+      en: Better Call Saul, season 1
+      fr: Better Call Saul, saison 1
+    items:
+      - { id: tv:60059:s01e01, importance: recommended }
+      - { id: tv:60059:s01e02, importance: recommended }
+      - { id: tv:60059:s01e03, importance: recommended }
+      - { id: tv:60059:s01e04, importance: recommended }
+      - { id: tv:60059:s01e05, importance: recommended }
+      - { id: tv:60059:s01e06, importance: recommended }
+      - { id: tv:60059:s01e07, importance: recommended }
+      - { id: tv:60059:s01e08, importance: recommended }
+      - { id: tv:60059:s01e09, importance: recommended }
+      - { id: tv:60059:s01e10, importance: recommended }
+  - title:
+      en: Better Call Saul, season 2
+      fr: Better Call Saul, saison 2
+    items:
+      - { id: tv:60059:s02e01, importance: recommended }
+      - { id: tv:60059:s02e02, importance: recommended }
+      - { id: tv:60059:s02e03, importance: recommended }
+      - { id: tv:60059:s02e04, importance: recommended }
+      - { id: tv:60059:s02e05, importance: recommended }
+      - { id: tv:60059:s02e06, importance: recommended }
+      - { id: tv:60059:s02e07, importance: recommended }
+      - { id: tv:60059:s02e08, importance: recommended }
+      - { id: tv:60059:s02e09, importance: recommended }
+      - { id: tv:60059:s02e10, importance: recommended }
+  - title:
+      en: Better Call Saul, season 3
+      fr: Better Call Saul, saison 3
+    items:
+      - { id: tv:60059:s03e01, importance: recommended }
+      - { id: tv:60059:s03e02, importance: recommended }
+      - { id: tv:60059:s03e03, importance: recommended }
+      - { id: tv:60059:s03e04, importance: recommended }
+      - { id: tv:60059:s03e05, importance: recommended }
+      - { id: tv:60059:s03e06, importance: recommended }
+      - { id: tv:60059:s03e07, importance: recommended }
+      - { id: tv:60059:s03e08, importance: recommended }
+      - { id: tv:60059:s03e09, importance: recommended }
+      - { id: tv:60059:s03e10, importance: recommended }
+  - title:
+      en: Better Call Saul, season 4
+      fr: Better Call Saul, saison 4
+    items:
+      - { id: tv:60059:s04e01, importance: recommended }
+      - { id: tv:60059:s04e02, importance: recommended }
+      - { id: tv:60059:s04e03, importance: recommended }
+      - { id: tv:60059:s04e04, importance: recommended }
+      - { id: tv:60059:s04e05, importance: recommended }
+      - { id: tv:60059:s04e06, importance: recommended }
+      - { id: tv:60059:s04e07, importance: recommended }
+      - { id: tv:60059:s04e08, importance: recommended }
+      - { id: tv:60059:s04e09, importance: recommended }
+      - { id: tv:60059:s04e10, importance: recommended }
+  - title:
+      en: Better Call Saul, season 5
+      fr: Better Call Saul, saison 5
+    items:
+      - { id: tv:60059:s05e01, importance: recommended }
+      - { id: tv:60059:s05e02, importance: recommended }
+      - { id: tv:60059:s05e03, importance: recommended }
+      - { id: tv:60059:s05e04, importance: recommended }
+      - { id: tv:60059:s05e05, importance: recommended }
+      - { id: tv:60059:s05e06, importance: recommended }
+      - { id: tv:60059:s05e07, importance: recommended }
+      - { id: tv:60059:s05e08, importance: recommended }
+      - { id: tv:60059:s05e09, importance: recommended }
+      - { id: tv:60059:s05e10, importance: recommended }
+  - title:
+      en: Better Call Saul, season 6
+      fr: Better Call Saul, saison 6
+    items:
+      - { id: tv:60059:s06e01, importance: recommended }
+      - { id: tv:60059:s06e02, importance: recommended }
+      - { id: tv:60059:s06e03, importance: recommended }
+      - { id: tv:60059:s06e04, importance: recommended }
+      - { id: tv:60059:s06e05, importance: recommended }
+      - { id: tv:60059:s06e06, importance: recommended }
+      - { id: tv:60059:s06e07, importance: recommended }
+      - { id: tv:60059:s06e08, importance: recommended }
+      - { id: tv:60059:s06e09, importance: recommended }
+      - { id: tv:60059:s06e10, importance: recommended }
+      - { id: tv:60059:s06e11, importance: recommended }
+      - { id: tv:60059:s06e12, importance: recommended }
+      - { id: tv:60059:s06e13, importance: recommended }
