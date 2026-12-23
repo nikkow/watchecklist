@@ -27,8 +27,22 @@ universes with crossovers (episodes from several series interleaved with films).
 - Lists are hand-curated YAML files in `data/lists/`, validated at build time.
 - Titles and air dates come from TMDB at build time only. They are never committed to this
   repository and the site never calls TMDB from the browser.
-- Hosted as static files, deployed by GitHub Actions on merge to `main` and on a monthly
-  schedule to refresh metadata.
+- Hosted as static files, deployed by GitHub Actions when a release is published. A monthly run
+  rebuilds the latest release to refresh metadata.
+
+## Releasing
+
+Merging to `main` runs the checks but ships nothing: production only runs published releases,
+tagged `vMAJOR.MINOR.PATCH`. Bump the minor for a new list or feature, the patch for fixes and
+data corrections, the major for a redesign or a break in how the site is used.
+
+```bash
+gh release create v1.2.0 --target main --generate-notes
+```
+
+- Drafts and pre-releases are not deployed.
+- To roll back, deploy an earlier release: `gh workflow run deploy.yml -f tag=v1.1.0`. Follow up
+  with a fixed release, since the monthly run always goes back to the latest one.
 
 ## Planned layout
 
